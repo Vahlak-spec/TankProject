@@ -1,0 +1,9 @@
+﻿Library
+Logs
+Temp
+UserSettings
+*.csproj
+TankProject.sln
+.vsconfig
+obj
+.vs
