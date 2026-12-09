@@ -12,9 +12,11 @@ public class TankController : MonoBehaviour
     [SerializeField] private float turnAcceleration = 6f;
 
     [Header("Turret")]
+    [SerializeField] private TankShooter tankShooter;
     [SerializeField] private Transform turretPivot;
-    [SerializeField] private LayerMask groundMask;
-    [SerializeField] private float turretRotationSpeed = 12f;
+    [SerializeField] private float turretKeyboardRotationSpeed = 75f;
+    [SerializeField, Min(0f)] private float turretMouseSensitivity = 0.15f;
+    public Transform TurretPivot => turretPivot;
 
     private Rigidbody tankRigidbody;
 
@@ -22,6 +24,7 @@ public class TankController : MonoBehaviour
     private float targetTurnInput;
     private float currentMoveInput;
     private float currentTurnInput;
+    private Vector3 previousMousePosition;
 
     private void Awake()
     {
@@ -32,6 +35,9 @@ public class TankController : MonoBehaviour
         targetMoveInput = Input.GetAxisRaw("Vertical");
         targetTurnInput = Input.GetAxisRaw("Horizontal");
         AimTurret();
+
+        if (Input.GetKey(KeyCode.Space))
+            tankShooter.TryShoot();
     }
     private void FixedUpdate()
     {
@@ -87,27 +93,32 @@ public class TankController : MonoBehaviour
             Time.fixedDeltaTime;
 
         tankRigidbody.MoveRotation(nextRotation);
-        tankRigidbody.MovePosition(nextPosition);
+        //tankRigidbody.MovePosition(nextPosition);
+
+        tankRigidbody.linearVelocity = moveDirection * currentMoveInput * moveSpeed;
     }
 
     private void AimTurret()
     {
 
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        if (turretPivot == null)
+            return;
 
-        if (Physics.Raycast(ray, out RaycastHit hit, 200f, groundMask))
-        {
-            Vector3 direction = hit.point - turretPivot.position;
-            direction.y = 0f;
-            if (direction.sqrMagnitude < 0.01f)
-                return;
-            Quaternion targetRotation = Quaternion.LookRotation(direction);
+        float keyboardInput = GetButtonAxis(KeyCode.Z, KeyCode.X);
 
-            turretPivot.rotation = Quaternion.RotateTowards(
-                turretPivot.rotation,
-                targetRotation,
-                turretRotationSpeed * Time.deltaTime
-            );
-        }
+        float rotationAmount = keyboardInput * turretKeyboardRotationSpeed * Time.deltaTime;
+
+        turretPivot.Rotate(0f, rotationAmount, 0f, Space.Self);
+    }
+    private static float GetButtonAxis(KeyCode negativeKey, KeyCode positiveKey)
+    {
+        float result = 0f;
+
+        if(Input.GetKey(negativeKey))
+            result -= 1f;
+        if(Input.GetKey(positiveKey))
+            result += 1f;
+
+        return result;
     }
 }
