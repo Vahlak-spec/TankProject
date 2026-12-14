@@ -94,4 +94,10 @@ public class EnemyAttackState : EnemyStateBase
         );
         return distanceToPlayer > attackRange;
     }
+
+    public override void DrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, attackRange);
+    }
 }

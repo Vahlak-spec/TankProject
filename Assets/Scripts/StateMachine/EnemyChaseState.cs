@@ -85,4 +85,10 @@ public class EnemyChaseState : EnemyStateBase
         return distanceToPlayer > maxRange || distanceToPlayer < minRange;
 
     }
+
+    public override void DrawGizmos()
+    {
+        Gizmos.color = Color.yellow;;
+        Gizmos.DrawWireSphere(transform.position, maxRange);
+    }
 }

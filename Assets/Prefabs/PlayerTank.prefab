@@ -943,6 +943,8 @@ GameObject:
   - component: {fileID: 5905761269880835039}
   - component: {fileID: 6124191664540628538}
   - component: {fileID: 7458461081718699722}
+  - component: {fileID: 8915127377500416225}
+  - component: {fileID: 7498000121552377354}
   m_Layer: 0
   m_Name: PlayerTank
   m_TagString: Untagged
@@ -1067,6 +1069,34 @@ MonoBehaviour:
   idlePitch: 0.8
   movingPitch: 1.25
   changeSpeed: 6
+--- !u!114 &8915127377500416225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8165011082958032343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff70a1b7356b68c4ebc715862b539626, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TankHealth
+  maxHealth: 100
+  currentHealth: 100
+--- !u!114 &7498000121552377354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8165011082958032343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9643fab70254c584a8eeaf1a87a5d7b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TankDeath
+  explosionPrefab: {fileID: 2153490089428822440, guid: 024a211b8acc5484a98803235a162c6f, type: 3}
+  destroyDelay: 0.1
 --- !u!1001 &359689865723551712
 PrefabInstance:
   m_ObjectHideFlags: 0

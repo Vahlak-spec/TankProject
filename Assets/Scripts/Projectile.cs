@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using static UnityEngine.LowLevelPhysics2D.PhysicsShape;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -43,11 +43,11 @@ public class Projectile : MonoBehaviour
         if (collision.collider == ownerCollider)
             return;
 
-        if (collision.collider.TryGetComponent(
-            out HealthModule target))
-        {
-            target.TakeDamage(damage);
-        }
+        IDamageable damageable = collision.collider.GetComponentInParent<IDamageable>();
+
+        if (damageable != null)
+            damageable.TakeDamage(damage);
+
         ContactPoint contact = collision.GetContact(0);
 
         Instantiate(

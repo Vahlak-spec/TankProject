@@ -44,4 +44,6 @@ public class EnemyPatrolState : EnemyStateBase
     {
         return true;
     }
+
+    public override void DrawGizmos() { }
 }
